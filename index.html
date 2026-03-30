@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1240">
+<title>Infographic TT 08/2026/TT-BNNMT — Đầy đủ</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Times New Roman',Times,serif; background:#eef5ee; width:100%; min-width:960px; overflow-x:auto; }
+.page { width:1240px; min-height:820px; margin:0 auto; background:#fff; display:grid; grid-template-rows:64px auto 28px; }
+
+/* HEADER */
+.header { background:linear-gradient(135deg,#1a4a2a 0%,#2a7a3a 55%,#1a6b55 100%); display:flex; align-items:center; padding:0 18px; gap:14px; border-bottom:3px solid #c5a028; }
+.hdr-emblem { width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0; }
+.hdr-main { flex:1; }
+.hdr-title { font-size:17px;font-weight:700;color:#fff;line-height:1.15; }
+.hdr-sub   { font-size:10.5px;color:#c8f0d0;font-style:italic;margin-top:2px; }
+.hdr-pills { display:flex;flex-direction:column;gap:4px;align-items:flex-end; }
+.hdr-pill  { background:rgba(197,160,40,0.25);border:1px solid rgba(197,160,40,0.6);color:#ffe08a;font-size:10px;font-weight:700;padding:3px 10px;border-radius:3px;white-space:nowrap; }
+
+/* BODY */
+.body { display:grid; grid-template-columns:270px 255px 1fr 215px; overflow:visible; align-items:start; }
+.col { padding:10px; border-right:1px solid #d0e0d0; display:flex; flex-direction:column; gap:7px; }
+.col:last-child { border-right:none; }
+
+/* SECTION HEADERS */
+.sh { display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:5px; }
+.sh.green  { background:#1a4a2a; } .sh.teal   { background:#0a5a4a; }
+.sh.blue   { background:#1a3a6b; } .sh.brown  { background:#5a3a10; }
+.sh.purple { background:#4a1a5a; } .sh.gold   { background:#7a5a00; }
+.sh.red    { background:#7a1a1a; }
+.sh-icon { font-size:13px; }
+.sh-text { font-size:10px;font-weight:700;color:#fff;line-height:1.2;flex:1; }
+.sh-art  { font-size:8.5px;color:rgba(255,255,255,0.6);font-style:italic;white-space:nowrap; }
+
+/* TABLES */
+.gt { width:100%;border-collapse:collapse;font-size:8.5px; }
+.gt th { padding:3px 4px;font-size:8px;font-weight:700;color:#fff;text-align:center; }
+.gt td { border:1px solid #c8d8c8;padding:2.5px 4px;vertical-align:middle;line-height:1.3;color:#1a2a1a; }
+.gt tr:nth-child(even) td { background:#f2f8f2; }
+.gt td:first-child { font-weight:700;color:#1a4a2a; }
+.gt.green  th { background:#1a4a2a; } .gt.teal  th { background:#0a5a4a; }
+.gt.blue   th { background:#1a3a6b; } .gt.brown th { background:#5a3a10; }
+.gt.purple th { background:#4a1a5a; } .gt.gold  th { background:#7a5a00; }
+
+/* MISC */
+.note { background:#fffbe8;border:1px solid #d4c060;border-radius:3px;padding:4px 7px;font-size:8.5px;color:#3a2800;line-height:1.45; }
+.note-g { background:#edf8f0;border:1px solid #7ac890;border-radius:3px;padding:4px 7px;font-size:8.5px;color:#1a3a1a;line-height:1.45; }
+
+/* SCOPE GRID */
+.sg { display:grid;grid-template-columns:1fr 1fr;gap:4px; }
+.si { display:flex;gap:5px;align-items:flex-start;background:#f0f8f2;border:1px solid #a8d0b8;border-radius:4px;padding:5px 6px; }
+.si-icon { font-size:13px;flex-shrink:0;margin-top:1px; }
+.si-text { font-size:9px;color:#1a3a1a;line-height:1.3;font-weight:600; }
+
+/* REQUIREMENT LIST */
+.rl { display:flex;flex-direction:column;gap:3px; }
+.ri { display:flex;gap:5px;align-items:flex-start;padding:4px 7px;border-radius:4px;border-left:3px solid #1a4a2a;background:#f5faf5; }
+.ri-icon { font-size:11px;flex-shrink:0; }
+.ri-text { font-size:8.5px;color:#1a2a1a;line-height:1.4; }
+
+/* FLOW */
+.flow { display:flex;align-items:stretch;gap:2px; }
+.fs { flex:1;background:#f2f8f2;border:1px solid #b0d0b8;border-radius:5px;padding:5px 4px;text-align:center; }
+.fs-num { width:15px;height:15px;background:#1a4a2a;color:#fff;border-radius:50%;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 3px; }
+.fs-title { font-size:7.5px;font-weight:700;color:#1a4a2a;margin-bottom:2px; }
+.fs-desc  { font-size:7px;color:#2a4a2a;line-height:1.3; }
+.fa { display:flex;align-items:center;color:#c5a028;font-size:12px;font-weight:700;flex-shrink:0;padding-top:3px; }
+
+/* STATS */
+.stat-row { display:flex;gap:4px; }
+.sb { flex:1;border-radius:5px;padding:6px 5px;text-align:center; }
+.sb.green  { background:#e8f5ec;border:1px solid #8ec8a0; }
+.sb.teal   { background:#e0f5f0;border:1px solid #80c8b8; }
+.sb.blue   { background:#e8f0f8;border:1px solid #9ab8d8; }
+.sb.gold   { background:#fdf5e0;border:1px solid #d4b040; }
+.sb-num  { font-size:20px;font-weight:700;line-height:1; }
+.sb-unit { font-size:8px;font-style:italic;color:#3a5070; }
+.sb-desc { font-size:8px;color:#3a4a3a;margin-top:2px;line-height:1.3; }
+.sb.green .sb-num { color:#1a4a2a; } .sb.teal .sb-num { color:#0a5a4a; }
+.sb.blue  .sb-num { color:#1a3a6b; } .sb.gold .sb-num { color:#7a5a00; }
+
+/* AUTH BOX */
+.auth-box { background:#f5faf5;border:1px solid #b8d8b8;border-radius:5px;padding:6px 8px; }
+.auth-row { display:flex;gap:6px;margin-bottom:5px;align-items:flex-start; }
+.auth-row:last-child { margin-bottom:0; }
+.auth-icon { font-size:15px;flex-shrink:0;margin-top:1px; }
+.auth-title { font-size:9px;font-weight:700;color:#1a4a2a;margin-bottom:2px; }
+.auth-desc  { font-size:8.5px;color:#2a3a2a;line-height:1.4; }
+
+/* ZONE GRID */
+.zg { display:grid;grid-template-columns:1fr 1fr;gap:4px; }
+.zi { background:#f0f5ff;border:1px solid #b0c8e8;border-radius:4px;padding:5px 7px; }
+.zi-label { font-size:8.5px;font-weight:700;color:#1a3a6b;margin-bottom:2px; }
+.zi-val   { font-size:13px;font-weight:700;color:#0a5a4a; }
+.zi-sub   { font-size:7.5px;color:#3a4a5a;font-style:italic; }
+
+/* MARKER SPEC */
+.mk-row { display:flex;gap:8px;align-items:stretch; }
+.mk-diagram { flex-shrink:0;background:#f5faf5;border:1px solid #b0d0b8;border-radius:6px;padding:7px;text-align:center; }
+
+/* TIME TABLE */
+.tt-grid { display:grid;grid-template-columns:1fr 1fr;gap:5px; }
+.tt-box { border:1px solid #c0d8c0;border-radius:5px;overflow:hidden; }
+.tt-hdr { background:#0a5a4a;color:#fff;font-size:8px;font-weight:700;padding:3px 5px;text-align:center; }
+.tt-row { display:flex;justify-content:space-between;align-items:center;padding:2.5px 5px;border-bottom:1px solid #e8f0e8;font-size:8px; }
+.tt-row:last-child { border-bottom:none; }
+.tt-lbl { color:#2a4a2a;flex:1; }
+.tt-val { font-weight:700;color:#1a4a2a;font-size:9px;flex-shrink:0; }
+
+/* ELEC */
+.elec-box { background:linear-gradient(135deg,#e8f5ec,#d0ead8);border:1px solid #6ab87a;border-radius:5px;padding:6px 8px;display:flex;gap:7px;align-items:flex-start; }
+.elec-icon { font-size:18px;flex-shrink:0; }
+.elec-title { font-size:9px;font-weight:700;color:#1a4a1a;margin-bottom:2px; }
+.elec-desc  { font-size:8.5px;color:#2a4a2a;line-height:1.4; }
+
+/* TRANSIT */
+.tr-list { display:flex;flex-direction:column;gap:3px; }
+.tr-item { display:flex;gap:5px;align-items:flex-start;padding:4px 7px;background:#fdf5e0;border-left:3px solid #c5a028;border-radius:0 4px 4px 0;font-size:8.5px;color:#3a2a00;line-height:1.4; }
+.tr-icon { flex-shrink:0;font-size:10px; }
+
+/* PCT */
+.pct { font-size:8px;font-weight:700;color:#1a4a2a;padding:2px 5px;background:#d8ecd8;border-radius:3px;margin-bottom:3px; }
+
+/* FOOTER */
+.footer { background:#1a4a2a;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:8.5px;color:rgba(255,255,255,0.4);font-style:italic; }
+.footer strong { color:rgba(255,255,255,0.75);font-style:normal; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-emblem">🌾</div>
+  <div class="hdr-main">
+    <div class="hdr-title">THÔNG TƯ SỐ 08/2026/TT-BNNMT — QUY ĐỊNH CHI TIẾT MỘT SỐ ĐIỀU CỦA LUẬT THỦY LỢI</div>
+    <div class="hdr-sub">Bộ Nông nghiệp và Môi trường ban hành 26/01/2026 · Hiệu lực từ 26/01/2026 · KT. Bộ trưởng — Thứ trưởng Nguyễn Hoàng Hiệp · Thay thế TT 05/2018/TT-BNNPTNT và TT 03/2022/TT-BNNPTNT</div>
+  </div>
+  <div class="hdr-pills">
+    <div class="hdr-pill">📌 6 Chương · 35 Điều · 2 Phụ lục (8 mẫu)</div>
+    <div class="hdr-pill">📎 Căn cứ: Luật Thủy lợi 08/2017/QH14 (được sửa đổi bởi Luật 146/2025/QH15)</div>
+  </div>
+</div>
+
+<div class="body">
+
+<!-- ══ CỘT 1: PHẠM VI + YÊU CẦU + NỘI DUNG QT VẬN HÀNH ══ -->
+<div class="col">
+
+  <div class="sh green"><span class="sh-icon">📋</span><span class="sh-text">PHẠM VI ĐIỀU CHỈNH</span><span class="sh-art">Điều 1</span></div>
+  <div class="sg">
+    <div class="si"><span class="si-icon">⚙️</span><div class="si-text">Lập, ban hành &amp; thực hiện <strong>quy trình vận hành</strong> CT thủy lợi</div></div>
+    <div class="si"><span class="si-icon">📦</span><div class="si-text"><strong>Điểm giao nhận</strong> sản phẩm, dịch vụ thủy lợi</div></div>
+    <div class="si"><span class="si-icon">🔍</span><div class="si-text"><strong>Điều tra cơ bản</strong> về thủy lợi <em style="color:#1a6b3a;">(nội dung mới)</em></div></div>
+    <div class="si"><span class="si-icon">📍</span><div class="si-text"><strong>Cắm mốc chỉ giới</strong> phạm vi bảo vệ CT</div></div>
+    <div class="si"><span class="si-icon">🏡</span><div class="si-text">Quản lý, khai thác CT thủy lợi <strong>nhỏ, nội đồng</strong></div></div>
+    <div class="si"><span class="si-icon">🔄</span><div class="si-text"><strong>Chuyển giao, thu hồi</strong> quyền quản lý, khai thác CT nhỏ/nội đồng dùng vốn nhà nước</div></div>
+  </div>
+
+  <div class="sh green"><span class="sh-icon">📖</span><span class="sh-text">GIẢI THÍCH TỪ NGỮ QUAN TRỌNG</span><span class="sh-art">Điều 2</span></div>
+  <table class="gt green">
+    <thead><tr><th>Thuật ngữ</th><th>Định nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td>Quy trình vận hành</td><td>Văn bản quy định nguyên tắc, trách nhiệm, trình tự vận hành CT TL đảm bảo an toàn, đúng nhiệm vụ, phân phối nước tiết kiệm, hiệu quả, hài hòa lợi ích</td></tr>
+      <tr><td>Mốc chỉ giới</td><td>Mốc xác định đường ranh giới phân định phạm vi bảo vệ CT TL và ngoài phạm vi bảo vệ</td></tr>
+      <tr><td>Mốc tham chiếu</td><td>Mốc đã có hoặc cắm mới, thay thế mốc chỉ giới khi không thể cắm theo quy định</td></tr>
+      <tr><td>Tiêu nước đệm</td><td>Vận hành CT TL tiêu/thoát trước một lượng nước khi có dự báo mưa lớn có thể gây ngập úng</td></tr>
+      <tr><td>Kênh chìm</td><td>Kênh hở có mực nước thiết kế thấp hơn mặt đất tự nhiên xung quanh, phải đào xuống khi xây dựng</td></tr>
+      <tr><td>Điều tra cơ bản TL</td><td>Điều tra thu thập thông tin, số liệu hoạt động TL phục vụ thống kê, quản lý, xây dựng chính sách, quy hoạch</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh green"><span class="sh-icon">⚙️</span><span class="sh-text">YÊU CẦU VỀ QUY TRÌNH VẬN HÀNH</span><span class="sh-art">Điều 3</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">🛡️</span><div class="ri-text"><strong>An toàn</strong> cho công trình và người, tài sản trong khu vực.</div></div>
+    <div class="ri"><span class="ri-icon">✅</span><div class="ri-text"><strong>Cung ứng đầy đủ</strong> sản phẩm, dịch vụ TL theo nhiệm vụ thiết kế.</div></div>
+    <div class="ri"><span class="ri-icon">🔗</span><div class="ri-text"><strong>Phù hợp</strong> quy trình vận hành hồ chứa, liên hồ chứa liên quan đã được phê duyệt.</div></div>
+    <div class="ri"><span class="ri-icon">⚖️</span><div class="ri-text"><strong>Hài hòa</strong> lợi ích, hạn chế tác động bất lợi; phát huy hiệu quả <strong>đa mục tiêu</strong>.</div></div>
+    <div class="ri"><span class="ri-icon">📢</span><div class="ri-text"><strong>Công khai, minh bạch</strong>; có sự tham gia của tổ chức, cá nhân sử dụng dịch vụ.</div></div>
+  </div>
+
+  <div class="sh green"><span class="sh-icon">📝</span><span class="sh-text">NỘI DUNG QUY TRÌNH VẬN HÀNH</span><span class="sh-art">Điều 4–5</span></div>
+  <table class="gt green">
+    <thead><tr><th>Loại CT</th><th>Các nội dung bắt buộc trong quy trình vận hành</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Quan trọng ĐB, Lớn, Vừa (Mẫu 02)</td>
+        <td>① Cơ sở pháp lý, nguyên tắc, thông số KT, nhiệm vụ CT · ② Vận hành tưới/cấp nước (bình thường &amp; hạn/thiếu nước/mặn/ô nhiễm) · ③ Vận hành tiêu/thoát nước (bình thường &amp; lũ/ngập úng) · ④ Ngăn lũ/triều/mặn, đẩy mặn, giữ ngọt, cải thiện chất lượng nước · ⑤ Xử lý khi có nguy cơ hoặc xảy ra sự cố · ⑥ Vị trí trạm đo, chế độ quan trắc KT-TV, lưu trữ tài liệu · ⑦ Trách nhiệm và quyền hạn các bên · ⑧ Tổ chức thực hiện, trường hợp sửa đổi bổ sung</td>
+      </tr>
+      <tr>
+        <td>Nhỏ (Mẫu 03)</td>
+        <td>① Tưới/cấp nước bình thường &amp; khi hạn/thiếu nước/xâm nhập mặn · ② Tiêu/thoát nước bình thường &amp; khi lũ/ngập úng · ③ Vận hành khi có nguy cơ hoặc xảy ra sự cố · ④ Trách nhiệm và quyền hạn tổ chức khai thác</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sh green"><span class="sh-icon">💰</span><span class="sh-text">KINH PHÍ & QUY TRÌNH HỒ CHỨA NƯỚC</span><span class="sh-art">Điều 13–14</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">🏗️</span><div class="ri-text">CT <strong>xây dựng mới/nâng cấp</strong>: Kinh phí lập QT vận hành bố trí trong <strong>tổng mức đầu tư xây dựng</strong>.</div></div>
+    <div class="ri"><span class="ri-icon">💼</span><div class="ri-text">CT <strong>đang khai thác</strong>: Kinh phí từ nguồn tài chính quản lý, khai thác CT hoặc nguồn vốn khác do <strong>chủ sở hữu quyết định</strong>.</div></div>
+    <div class="ri"><span class="ri-icon">🌊</span><div class="ri-text"><strong>Quy trình VH hồ chứa nước:</strong> Lập, điều chỉnh, phê duyệt, công bố, tổ chức thực hiện theo quy định của <strong>Chính phủ về quản lý an toàn đập, hồ chứa nước</strong> (không thuộc TT này).</div></div>
+  </div>
+
+</div><!-- end col 1 -->
+
+
+<!-- ══ CỘT 2: LẬP/THẨM ĐỊNH/PHÊ DUYỆT + THỰC HIỆN QT ══ -->
+<div class="col">
+
+  <div class="sh teal"><span class="sh-icon">🗂️</span><span class="sh-text">TRÌNH TỰ LẬP QUY TRÌNH VẬN HÀNH</span><span class="sh-art">Điều 6</span></div>
+  <div class="rl" style="margin-bottom:2px;">
+    <div class="ri"><span class="ri-icon">📌</span><div class="ri-text"><strong>CT quan trọng ĐB/Lớn/Vừa:</strong> Chủ đầu tư đề xuất nhiệm vụ khi lập dự án (CT xây mới/nâng cấp); tổ chức khai thác đề xuất vào kế hoạch SXKD (CT đang khai thác chưa có/không còn phù hợp). Lựa chọn đơn vị tư vấn theo trình tự pháp luật về xây dựng.</div></div>
+    <div class="ri"><span class="ri-icon">👥</span><div class="ri-text">Lấy ý kiến <strong>tổ chức khai thác CT TL, các cơ quan, tổ chức liên quan</strong> đối với dự thảo QT vận hành (không bắt buộc lấy ý kiến Tổ chức TL cơ sở như quy định cũ).</div></div>
+    <div class="ri"><span class="ri-icon">🏠</span><div class="ri-text"><strong>CT nhỏ:</strong> Tổ chức, cá nhân trực tiếp khai thác <strong>tự lập</strong> QT vận hành theo Điều 5 (Mẫu 03) — không cần hội đồng thẩm định.</div></div>
+  </div>
+
+  <div class="sh teal"><span class="sh-icon">📋</span><span class="sh-text">HỒ SƠ THẨM ĐỊNH & TRÌNH TỰ THỦ TỤC</span><span class="sh-art">Điều 7</span></div>
+  <div class="note-g" style="margin-bottom:3px;">📋 <strong>Hồ sơ gồm:</strong> Tờ trình (Mẫu 04) + Dự thảo QT vận hành (Mẫu 02) + Báo cáo thuyết minh kết quả tính toán KT + Văn bản góp ý của tổ chức khai thác, cơ quan liên quan + Bản đồ hiện trạng CT TL. Nộp trực tiếp / trực tuyến Cổng DVC quốc gia / bưu chính.</div>
+  <div class="flow">
+    <div class="fs"><div class="fs-num">1</div><div class="fs-title">Nộp hồ sơ</div><div class="fs-desc">Trực tiếp tại Bộ phận một cửa; trực tuyến Cổng DVC; hoặc bưu chính đến cơ quan tiếp nhận theo phân cấp</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fs-num">2</div><div class="fs-title">Kiểm tra HS</div><div class="fs-desc">Ngay khi nộp TT; hoặc <strong>1 ngày LV</strong> nếu qua trực tuyến/bưu chính. Sau 16h → trả lời ngày LV tiếp theo</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fs-num">3</div><div class="fs-title">Thẩm định</div><div class="fs-desc"><strong>20 ngày LV</strong> kể từ nhận đủ hồ sơ. CT lớn/ĐB: bắt buộc Hội đồng thẩm định. Kiểm tra pháp lý, tính toán, lấy ý kiến LQ, đánh giá khả thi</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fs-num">4</div><div class="fs-title">Phê duyệt</div><div class="fs-desc">Cấp có thẩm quyền ký QĐ phê duyệt (Mẫu 01). Không đủ ĐK: thông báo văn bản và trả lại HS để hoàn thiện</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fs-num">5</div><div class="fs-title">Công bố</div><div class="fs-desc">Gửi ngay sau khi ký. Đăng trên cổng thông tin điện tử CQ phê duyệt, CQ thẩm định, chủ quản lý, tổ chức khai thác (CT lớn/vừa). CT nhỏ: công khai tại trụ sở &amp; UBND xã liên quan</div></div>
+  </div>
+
+  <div class="sh teal"><span class="sh-icon">🏛️</span><span class="sh-text">HỘI ĐỒNG THẨM ĐỊNH & THẨM QUYỀN PHÊ DUYỆT</span><span class="sh-art">Điều 8–9</span></div>
+  <div class="auth-box">
+    <div class="auth-row"><span class="auth-icon">📋</span><div><div class="auth-title">Hội đồng thẩm định (bắt buộc với CT quan trọng ĐB, CT Lớn, CT liên ≥2 tỉnh)</div><div class="auth-desc">Do CQ phê duyệt quyết định thành lập. Số thành viên tối thiểu <strong>7 người, tối đa 11 người</strong> (Chủ tịch + PCT + Thư ký + Ủy viên phản biện + Ủy viên đại diện CQ thẩm định, CQ địa phương, tổ chức khai thác, chuyên gia). Làm việc theo nguyên tắc tập thể, đa số. Giải thể sau khi hoàn thành nhiệm vụ.</div></div></div>
+    <div class="auth-row"><span class="auth-icon">🏛️</span><div><div class="auth-title">Bộ trưởng Bộ NN&amp;MT</div><div class="auth-desc">CT thủy lợi <strong>quan trọng đặc biệt</strong> và CT khai thác/bảo vệ liên quan đến <strong>≥ 2 đơn vị hành chính cấp tỉnh</strong>. CQ thẩm định: Cục Quản lý &amp; Xây dựng CT TL.</div></div></div>
+    <div class="auth-row"><span class="auth-icon">👔</span><div><div class="auth-title">Chủ tịch UBND cấp Tỉnh (hoặc phân cấp cho cấp Xã)</div><div class="auth-desc">CT TL trên địa bàn tỉnh (trừ CT thuộc Bộ và CT nhỏ). CQ thẩm định: Sở NN&amp;MT.</div></div></div>
+    <div class="auth-row"><span class="auth-icon">🏠</span><div><div class="auth-title">Tổ chức, cá nhân khai thác (CT nhỏ)</div><div class="auth-desc">Tự lập theo Điều 5 (Mẫu 03). CQ thẩm định cấp xã tiếp nhận nếu được phân cấp.</div></div></div>
+  </div>
+
+  <div class="sh teal"><span class="sh-icon">🔄</span><span class="sh-text">THỰC HIỆN, ĐiỀU CHỈNH & CÔNG BỐ QUY TRÌNH</span><span class="sh-art">Điều 10–12</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">📒</span><div class="ri-text">Mọi HĐ vận hành phải <strong>ghi vào nhật ký vận hành</strong> công trình.</div></div>
+    <div class="ri"><span class="ri-icon">📅</span><div class="ri-text">Báo cáo kết quả vận hành tới chủ quản lý chậm nhất <strong>31/3 hàng năm</strong>. Sở NN&amp;MT tổng hợp báo cáo gửi Cục Quản lý &amp; Xây dựng CT TL.</div></div>
+    <div class="ri"><span class="ri-icon">🔁</span><div class="ri-text">Sau <strong>05 năm</strong>: tổ chức khai thác phải rà soát, đánh giá kết quả thực hiện, gửi chủ sở hữu/chủ quản lý; điều chỉnh nếu cần.</div></div>
+    <div class="ri"><span class="ri-icon">✏️</span><div class="ri-text"><strong>Điều chỉnh QT</strong> khi: nhu cầu dùng nước, nguồn nước, quy mô hoặc nhiệm vụ CT thay đổi. Trình tự thực hiện theo Điều 3–8.</div></div>
+  </div>
+
+  <div class="sh teal"><span class="sh-icon">🏢</span><span class="sh-text">QUẢN LÝ CT THỦY LỢI & ĐIỂM GIAO NHẬN SP/DV</span><span class="sh-art">Điều 15–17</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">🏛️</span><div class="ri-text"><strong>Bộ NN&amp;MT</strong> quyết định danh mục, phạm vi quản lý CT liên ≥2 tỉnh. Điều chỉnh khi CT hoàn thành đầu tư XD hoặc có thay đổi nhiệm vụ/mục đích/sau sửa chữa nâng cấp. CT liên quan đến đê điều: phải phù hợp pháp luật về đê điều.</div></div>
+    <div class="ri"><span class="ri-icon">📦</span><div class="ri-text"><strong>Điểm giao nhận SP/DV</strong> giữa tổ chức khai thác CT TL của Bộ và địa phương: là vị trí <strong>phân chia phạm vi quản lý</strong>. Nếu không xác định được: các bên tự thỏa thuận.</div></div>
+    <div class="ri"><span class="ri-icon">📐</span><div class="ri-text"><strong>Sở NN&amp;MT</strong> chủ trì trình UBND tỉnh quyết định phân cấp quản lý CT TL trong tỉnh và quy mô TL nội đồng. UBND tỉnh có thể phân cấp cho UBND xã quản lý.</div></div>
+  </div>
+
+</div><!-- end col 2 -->
+
+
+<!-- ══ CỘT 3: ĐIỀU TRA + CẮM MỐC ══ -->
+<div class="col">
+
+  <div class="sh blue"><span class="sh-icon">🔍</span><span class="sh-text">ĐIỀU TRA CƠ BẢN THỦY LỢI</span><span class="sh-art">Điều 18</span></div>
+  <table class="gt blue">
+    <thead><tr><th>Cơ quan</th><th>Phạm vi thực hiện</th></tr></thead>
+    <tbody>
+      <tr><td>Bộ NN&amp;MT</td><td>Liên tỉnh, liên vùng, hệ thống CT TL do Bộ quản lý; tổng hợp kết quả toàn quốc</td></tr>
+      <tr><td>UBND cấp Tỉnh</td><td>Trên địa bàn tỉnh/TP trực thuộc TW (trừ phần Bộ thực hiện)</td></tr>
+      <tr><td>Công bố kết quả</td><td>Công khai số liệu, kết quả; khuyến khích chia sẻ trên môi trường số theo quy định</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh blue"><span class="sh-icon">📍</span><span class="sh-text">YÊU CẦU & CÁC TRƯỜNG HỢP PHẢI CẮM MỐC CHỈ GIỚI</span><span class="sh-art">Điều 19–20</span></div>
+  <div class="rl" style="margin-bottom:3px;">
+    <div class="ri"><span class="ri-icon">📐</span><div class="ri-text">Cắm mốc căn cứ vào <strong>phạm vi bảo vệ, hiện trạng CT và yêu cầu quản lý</strong>. Không thể cắm theo quy định → dùng <strong>mốc tham chiếu</strong> thay thế. CT đã có mốc GPMB hoặc hành lang bảo vệ nguồn nước → coi là mốc tham chiếu.</div></div>
+  </div>
+  <table class="gt blue">
+    <thead><tr><th>Loại công trình</th><th>Ngưỡng bắt buộc cắm mốc</th></tr></thead>
+    <tbody>
+      <tr><td>Đập của hồ chứa nước</td><td>Dung tích ≥ 500.000 m³ <strong>hoặc</strong> chiều cao đập ≥ 10 m</td></tr>
+      <tr><td>Lòng hồ chứa nước</td><td>Dung tích ≥ 500.000 m³</td></tr>
+      <tr><td>Kênh</td><td>Lưu lượng ≥ 5 m³/s <strong>hoặc</strong> chiều rộng đáy kênh ≥ 5 m</td></tr>
+      <tr><td>Cống (vùng ĐBSCL)</td><td>Tổng chiều rộng thoát nước ≥ 10 m</td></tr>
+      <tr><td>Cống (vùng còn lại)</td><td>Tổng chiều rộng thoát nước ≥ 5 m</td></tr>
+      <tr><td>Kênh chìm &amp; trường hợp khác</td><td><strong>UBND cấp tỉnh quyết định</strong> căn cứ yêu cầu quản lý, bảo vệ CT trên địa bàn</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh blue"><span class="sh-icon">🪨</span><span class="sh-text">QUY CÁCH CỘT MỐC & KHOẢNG CÁCH MỐC CHỈ GIỚI</span><span class="sh-art">Điều 21</span></div>
+  <div class="mk-row">
+    <div class="mk-diagram">
+      <svg width="88" height="155" viewBox="0 0 88 155">
+        <rect x="14" y="115" width="60" height="32" fill="#999" rx="2"/>
+        <text x="44" y="130" text-anchor="middle" font-size="7" fill="#fff" font-family="Times New Roman">Đế 40×40cm</text>
+        <text x="44" y="140" text-anchor="middle" font-size="6.5" fill="#eee" font-family="Times New Roman">sâu 30–60cm</text>
+        <rect x="33" y="22" width="22" height="93" fill="#ddd" stroke="#aaa" stroke-width="0.5"/>
+        <rect x="33" y="22" width="22" height="18" fill="#cc2200" rx="1"/>
+        <text x="44" y="35" text-anchor="middle" font-size="6" fill="#fff" font-family="Times New Roman">Đỏ 10cm</text>
+        <text x="44" y="72" text-anchor="middle" font-size="6" fill="#444" font-family="Times New Roman">Trắng</text>
+        <text x="44" y="82" text-anchor="middle" font-size="5.5" fill="#444" font-family="Times New Roman">CTTL.01</text>
+        <line x1="5" y1="115" x2="83" y2="115" stroke="#6a4" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="44" y="112" text-anchor="middle" font-size="6" fill="#6a4" font-family="Times New Roman">Mặt đất TN</text>
+        <line x1="8" y1="22" x2="8" y2="115" stroke="#1a4a2a" stroke-width="1"/>
+        <text x="6" y="68" text-anchor="middle" font-size="5.5" fill="#1a4a2a" font-family="Times New Roman" transform="rotate(-90,6,68)">50–70cm nhô</text>
+        <text x="44" y="16" text-anchor="middle" font-size="6" fill="#333" font-family="Times New Roman">Thân 15×15cm</text>
+      </svg>
+      <div style="font-size:7.5px;color:#2a4a2a;font-weight:700;margin-top:2px;">BT cốt thép M200</div>
+      <div style="font-size:7px;color:#555;margin-top:1px;">Đế BT M200 đổ tại chỗ</div>
+    </div>
+    <div style="flex:1;">
+      <table class="gt blue" style="font-size:8px;">
+        <thead><tr><th>Công trình</th><th>Khu dân cư / đô thị</th><th>Thông thường</th></tr></thead>
+        <tbody>
+          <tr><td>Đập hồ chứa</td><td>50 m</td><td>100 m</td></tr>
+          <tr><td>Lòng hồ chứa</td><td>200–500 m</td><td>&gt;1.000 m (dốc/không dân cư)</td></tr>
+          <tr><td>Kênh</td><td>100–150 m</td><td>200–300 m</td></tr>
+          <tr><td>Cống</td><td colspan="2" style="text-align:center;">20–50 m</td></tr>
+          <tr><td>CT TL khác</td><td colspan="2" style="text-align:center;"><strong>UBND cấp tỉnh quyết định</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:4px;">📌 Tại các điểm <strong>chuyển hướng, giao cắt</strong> địa hình/địa vật bắt buộc phải có mốc. Mốc tham chiếu cắm mới có kích thước giống mốc giới, ký hiệu <strong>MTC.01...</strong></div>
+    </div>
+  </div>
+
+  <div class="sh blue"><span class="sh-icon">📄</span><span class="sh-text">HỒ SƠ & PHÊ DUYỆT PHƯƠNG ÁN CẮM MỐC CHỈ GIỚI</span><span class="sh-art">Điều 22–25</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">📋</span><div class="ri-text"><strong>Hồ sơ gồm:</strong> Tờ trình + Bản sao QĐ giao chủ đầu tư/hợp đồng khai thác + QĐ phê duyệt thiết kế KT có chỉ tiêu CT + Thuyết minh (căn cứ, hiện trạng, số lượng &amp; vị trí mốc, phương án nhân lực/vật tư, tiến độ) + Bản vẽ/sơ đồ PA cắm mốc trên nền bản đồ hiện trạng + Dự toán kinh phí.</div></div>
+    <div class="ri"><span class="ri-icon">🏛️</span><div class="ri-text"><strong>Sở NN&amp;MT</strong> tiếp nhận, thẩm định hồ sơ. <strong>Chủ tịch UBND cấp tỉnh</strong> phê duyệt phương án cắm mốc. Thời gian thẩm định, phê duyệt: <strong>18 ngày LV</strong> kể từ nhận đủ hồ sơ.</div></div>
+    <div class="ri"><span class="ri-icon">💰</span><div class="ri-text"><strong>Phê duyệt dự toán:</strong> Hạng mục trong dự án ĐT XD → theo pháp luật xây dựng. Không thuộc dự án ĐT XD → chủ quản lý CT hoặc tổ chức khai thác phê duyệt khi được chủ sở hữu giao.</div></div>
+    <div class="ri"><span class="ri-icon">⭐</span><div class="ri-text">Phạm vi cắm mốc thuộc <strong>diện tích đất xây dựng đã được CQTQ giao đất</strong>: Chủ đầu tư tự lập, tự phê duyệt phương án và tổ chức thực hiện.</div></div>
+    <div class="ri"><span class="ri-icon">🛡️</span><div class="ri-text">Tổ chức khai thác <strong>bàn giao mốc</strong> cho UBND cấp xã để phối hợp quản lý, bảo vệ. Hàng năm kiểm tra, bảo trì, <strong>khôi phục mốc bị mất/sai lệch</strong>. Kinh phí từ nguồn tài chính quản lý khai thác CT.</div></div>
+  </div>
+
+  <div class="sh blue"><span class="sh-icon">📦</span><span class="sh-text">QUY MÔ THỦY LỢI NỘI ĐỒNG — ĐIỂM GIAO NHẬN</span><span class="sh-art">Điều 16</span></div>
+  <div class="zg">
+    <div class="zi"><div class="zi-label">🏔️ Miền núi</div><div class="zi-val">≤ 50 ha</div><div class="zi-sub">diện tích tưới/tiêu thiết kế</div></div>
+    <div class="zi"><div class="zi-label">🌾 ĐB sông Hồng</div><div class="zi-val">≤ 250 ha</div><div class="zi-sub">diện tích tưới/tiêu thiết kế</div></div>
+    <div class="zi"><div class="zi-label">🌿 Trung du, DHMT, TN, ĐNB</div><div class="zi-val">≤ 200 ha</div><div class="zi-sub">diện tích tưới/tiêu thiết kế</div></div>
+    <div class="zi"><div class="zi-label">🌊 ĐB sông Cửu Long</div><div class="zi-val">≤ 400 ha</div><div class="zi-sub">diện tích tưới/tiêu thiết kế</div></div>
+  </div>
+  <div class="note">📌 Tổ chức TL cơ sở đủ năng lực → UBND tỉnh có thể quyết định <strong>mở rộng quy mô</strong>. Không xác định được vị trí cụ thể → <strong>các bên tự thỏa thuận</strong> điểm giao nhận.</div>
+
+</div><!-- end col 3 -->
+
+
+<!-- ══ CỘT 4: THỦY LỢI NHỎ + CHUYỂN TIẾP ══ -->
+<div class="col">
+
+  <div class="sh purple"><span class="sh-icon">🏡</span><span class="sh-text">QUẢN LÝ CT THỦY LỢI NHỎ & NỘI ĐỒNG</span><span class="sh-art">Điều 26–33</span></div>
+  <div class="auth-box">
+    <div class="auth-row"><span class="auth-icon">🤝</span><div><div class="auth-title">Tổ chức thủy lợi cơ sở (HTX / Tổ hợp tác)</div><div class="auth-desc">Quyết định loại hình và phương thức khai thác khi <strong>≥ 75% thành viên</strong> thông qua. Thành lập, hoạt động theo luật HTX/dân sự; điều lệ do <strong>&gt; 50% thành viên</strong> thông qua và UBND xã xác nhận. Toàn bộ người sử dụng SP/DV TL là thành viên tổ chức.</div></div></div>
+    <div class="auth-row"><span class="auth-icon">🏘️</span><div><div class="auth-title">CT phục vụ ≥ 2 đơn vị cấp xã → HTX hoặc Liên hiệp</div><div class="auth-desc">Khuyến khích thành lập liên hiệp tổ chức TL cơ sở để nhận chuyển giao quản lý hệ thống dẫn nước liên xã. Hoạt động theo luật liên hiệp HTX.</div></div></div>
+    <div class="auth-row"><span class="auth-icon">🏛️</span><div><div class="auth-title">Chưa thành lập được → UBND cấp xã tạm thực hiện</div><div class="auth-desc">Thực hiện nhiệm vụ tổ chức TL cơ sở cho đến khi thành lập được tổ chức.</div></div></div>
+  </div>
+
+  <div class="sh purple"><span class="sh-icon">📋</span><span class="sh-text">BỘ MÁY & BỘ PHẬN CHUYÊN MÔN TỔ CHỨC TL CƠ SỞ</span><span class="sh-art">Điều 27</span></div>
+  <table class="gt purple">
+    <thead><tr><th>Quy mô tổ chức</th><th>Bộ phận chuyên môn</th></tr></thead>
+    <tbody>
+      <tr><td>HTX (loại hình HTX)</td><td>Theo quy định pháp luật về HTX (Hội đồng quản trị, Ban kiểm soát, Giám đốc)</td></tr>
+      <tr><td>Tổ hợp tác</td><td>Theo quy định pháp luật về tổ hợp tác</td></tr>
+      <tr><td>Quy mô liên thôn, xã, liên xã</td><td>Thành lập <strong>Tổ kinh tế + Tổ kỹ thuật</strong></td></tr>
+      <tr><td>Quy mô thôn</td><td>Thành lập <strong>Tổ tổng hợp</strong> (phụ trách chung KT và kỹ thuật)</td></tr>
+      <tr><td>HTX dịch vụ NN có DV TL</td><td>Thành lập <strong>Tổ thủy nông hoặc Đội thủy nông</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="sh purple"><span class="sh-icon">⚡</span><span class="sh-text">PHƯƠNG THỨC KHAI THÁC & NỘI DUNG HOẠT ĐỘNG</span><span class="sh-art">Điều 28–29</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">1️⃣</span><div class="ri-text">Tổ chức TL cơ sở <strong>trực tiếp</strong> quản lý, khai thác.</div></div>
+    <div class="ri"><span class="ri-icon">2️⃣</span><div class="ri-text">Không trực tiếp → lựa chọn tổ chức/cá nhân theo <strong>hình thức giao quản lý hoặc đấu thầu</strong>. Thời hạn hợp đồng thuê tối đa <strong>5 năm</strong>.</div></div>
+    <div class="ri"><span class="ri-icon">📅</span><div class="ri-text"><strong>Nội dung hoạt động:</strong> Xây dựng và thực hiện kế hoạch cấp/tưới/tiêu/thoát nước, bảo trì CT (theo mùa/vụ/năm, có sự tham gia của người dùng DV); thực hiện phương án bảo vệ CT; cung cấp dịch vụ khác.</div></div>
+    <div class="ri"><span class="ri-icon">🌾</span><div class="ri-text">Khuyến khích tham gia cung cấp DV TL theo chuỗi trong sản xuất đối với <strong>cây trồng có giá trị kinh tế cao</strong>.</div></div>
+  </div>
+
+  <div class="sh purple"><span class="sh-icon">💰</span><span class="sh-text">TÀI SẢN & TÀI CHÍNH TỔ CHỨC TL CƠ SỞ</span><span class="sh-art">Điều 30</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">🏗️</span><div class="ri-text"><strong>Tài sản:</strong> CT TL do NN đầu tư giao + Tài sản từ vốn tập thể/cá nhân đóng góp, NN hỗ trợ, tổ chức khác tài trợ. Có trách nhiệm quản lý, bảo tồn và phát huy hiệu quả.</div></div>
+    <div class="ri"><span class="ri-icon">💵</span><div class="ri-text"><strong>Tài chính:</strong> Đóng góp thành viên + hỗ trợ NN + đầu tư khác. Thành viên thống nhất mức đóng góp theo nguyên tắc <strong>đa số, tính đúng, tính đủ, công khai</strong>.</div></div>
+    <div class="ri"><span class="ri-icon">📊</span><div class="ri-text">Hàng năm lập kế hoạch tài chính, cân đối thu chi, <strong>công khai minh bạch</strong> nguồn thu và các khoản mục chi.</div></div>
+  </div>
+
+  <div class="sh purple"><span class="sh-icon">🔄</span><span class="sh-text">THÀNH LẬP, CHUYỂN GIAO & THU HỒI QUYỀN KHAI THÁC</span><span class="sh-art">Điều 31–33</span></div>
+  <div class="rl">
+    <div class="ri"><span class="ri-icon">⚠️</span><div class="ri-text">Ban quản lý thủy nông/Ban TL xã kiêm nhiệm → phải <strong>chuyển đổi sang HTX hoặc Tổ hợp tác</strong> (Điều 31).</div></div>
+    <div class="ri"><span class="ri-icon">🔄</span><div class="ri-text"><strong>Chuyển giao</strong> cho Liên hiệp: Tổ chức TL cơ sở khu tưới đề nghị bằng văn bản → họp thống nhất phương án chuyển giao, tỷ lệ chia sẻ kinh phí hỗ trợ → tổ chức bàn giao CT.</div></div>
+    <div class="ri"><span class="ri-icon">📄</span><div class="ri-text"><strong>Thu hồi</strong> quyền khai thác CT nhỏ/nội đồng: CQ chuyên môn trình chủ sở hữu quyết định. Các bên lập <strong>biên bản chuyển giao, tiếp nhận</strong> (Mẫu 08/Phụ lục I).</div></div>
+  </div>
+
+  <div class="sh gold"><span class="sh-icon">💻</span><span class="sh-text">QUYẾT ĐỊNH ĐIỆN TỬ CÓ GIÁ TRỊ PHÁP LÝ</span><span class="sh-art">Điều 34 khoản 4</span></div>
+  <div class="elec-box">
+    <div class="elec-icon">🔏</div>
+    <div>
+      <div class="elec-title">QĐ phê duyệt quy trình VH &amp; QĐ phê duyệt PA cắm mốc điện tử có chữ ký số hoặc ký điện tử hợp lệ = Giá trị pháp lý như bản giấy</div>
+      <div class="elec-desc">Cấp qua hệ thống DVC trực tuyến. Sử dụng hợp pháp trong mọi giao dịch theo quy định pháp luật.</div>
+    </div>
+  </div>
+
+  <div class="sh gold"><span class="sh-icon">📌</span><span class="sh-text">HIỆU LỰC & ĐIỀU KHOẢN CHUYỂN TIẾP</span><span class="sh-art">Điều 34–35</span></div>
+  <div class="tr-list">
+    <div class="tr-item"><span class="tr-icon">📅</span><span>Hiệu lực từ <strong>26/01/2026</strong>. Thay thế TT 05/2018/TT-BNNPTNT và TT 03/2022/TT-BNNPTNT. Bãi bỏ khoản 3, khoản 6 Điều 3; các Điều 4, 5, 8; Phụ lục I và II của TT 20/2025/TT-BNNMT.</span></div>
+    <div class="tr-item"><span class="tr-icon">⏳</span><span>UBND cấp tỉnh rà soát, hoàn thiện, phê duyệt <strong>quy trình vận hành toàn bộ CT TL</strong> (lớn, vừa, nhỏ) trên địa bàn chậm nhất <strong>26/01/2029</strong> (sau 3 năm hiệu lực).</span></div>
+    <div class="tr-item"><span class="tr-icon">✅</span><span>Điểm giao nhận SP/DV TL đã xác định trước 26/01/2026 → <strong>tiếp tục thực hiện</strong>.</span></div>
+    <div class="tr-item"><span class="tr-icon">📄</span><span>Phương án cắm mốc chỉ giới bảo vệ CT TL đã được phê duyệt → <strong>tiếp tục triển khai thực hiện</strong>.</span></div>
+    <div class="tr-item"><span class="tr-icon">🔄</span><span>CT liên tỉnh có thay đổi sau sắp xếp hành chính cấp tỉnh: CQ/tổ chức đang quản lý <strong>tiếp tục thực hiện</strong> đến khi có quyết định của CQTQ.</span></div>
+  </div>
+
+  <div class="stat-row">
+    <div class="sb green"><div class="sb-num">20</div><div class="sb-unit">ngày LV</div><div class="sb-desc">Thẩm định QT vận hành (Đ.7)</div></div>
+    <div class="sb teal"><div class="sb-num">18</div><div class="sb-unit">ngày LV</div><div class="sb-desc">Thẩm định PA cắm mốc (Đ.23)</div></div>
+    <div class="sb blue"><div class="sb-num">5</div><div class="sb-unit">năm</div><div class="sb-desc">Rà soát QT VH định kỳ (Đ.12)</div></div>
+    <div class="sb gold"><div class="sb-num">7–11</div><div class="sb-unit">thành viên</div><div class="sb-desc">Hội đồng thẩm định CT lớn/ĐB (Đ.8)</div></div>
+  </div>
+
+</div><!-- end col 4 -->
+
+</div><!-- end body -->
+
+<div class="footer">
+  <span><strong>TT 08/2026/TT-BNNMT — Bộ NN&MT ban hành 26/01/2026 · KT. Bộ trưởng — Thứ trưởng Nguyễn Hoàng Hiệp</strong> · Thay thế TT 05/2018/TT-BNNPTNT &amp; TT 03/2022/TT-BNNPTNT · Hiệu lực 26/01/2026</span>
+  <span>Infographic phổ biến nội bộ — không thay thế văn bản pháp luật gốc · CV 244/CTKTTL-QLNCT ngày 27/03/2026</span>
+</div>
+
+</div><!-- end page -->
+</body>
+</html>
