@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1240">
+<meta name="viewport" content="width=1240, maximum-scale=5, user-scalable=yes">
 <title>Infographic TT 08/2026/TT-BNNMT — Đầy đủ</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -420,5 +420,216 @@ body { font-family:'Times New Roman',Times,serif; background:#eef5ee; width:100%
 </div>
 
 </div><!-- end page -->
+
+<!-- ZOOM LENS FEATURE -->
+<style>
+/* --- Nút bật/tắt cố định góc phải --- */
+#zoom-toggle-btn {
+  position: fixed;
+  bottom: 18px; right: 18px;
+  background: #1a4a2a; color: #fff;
+  font-family: 'Times New Roman', serif;
+  font-size: 14px; font-weight: 700;
+  padding: 10px 18px; border-radius: 50px;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.35);
+  cursor: pointer; z-index: 9999;
+  display: flex; align-items: center; gap: 7px;
+  user-select: none; transition: background 0.2s;
+}
+#zoom-toggle-btn.active { background: #c5a028; color: #1a2a00; }
+#zoom-toggle-btn:hover  { filter: brightness(1.15); }
+
+/* --- Hint banner --- */
+#zoom-hint {
+  position: fixed;
+  bottom: 70px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26,74,42,0.93);
+  color: #fff; font-family: 'Times New Roman', serif;
+  font-size: 13px; padding: 7px 20px;
+  border-radius: 20px; z-index: 9999;
+  pointer-events: none; transition: opacity 0.4s;
+  white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+#zoom-hint.hidden { opacity: 0; }
+
+/* --- Lens box --- */
+#zoom-lens {
+  position: fixed;
+  width: 380px; height: 260px;
+  border: 2.5px solid #1a4a2a;
+  border-radius: 12px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.38);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9998;
+  display: none;
+  background: #fff;
+}
+/* Label góc trên lens */
+#zoom-lens::before {
+  content: '🔍 ×2.8';
+  position: absolute; top: 5px; left: 8px;
+  background: rgba(26,74,42,0.8); color: #fff;
+  font-size: 10px; border-radius: 6px; padding: 2px 7px;
+  z-index: 1; font-family: sans-serif;
+}
+#zoom-lens-inner {
+  position: absolute;
+  transform-origin: top left;
+}
+</style>
+
+<div id="zoom-hint" class="hidden"></div>
+<div id="zoom-lens"><div id="zoom-lens-inner"></div></div>
+<div id="zoom-toggle-btn">🔍 <span id="zoom-label">Bật kính lúp</span></div>
+
+<script>
+(function() {
+  const ZOOM   = 2.8;
+  const LW     = 380;
+  const LH     = 260;
+  const OFFSET = 20;
+
+  const hint   = document.getElementById('zoom-hint');
+  const lens   = document.getElementById('zoom-lens');
+  const inner  = document.getElementById('zoom-lens-inner');
+  const page   = document.querySelector('.page');
+  const btn    = document.getElementById('zoom-toggle-btn');
+  const label  = document.getElementById('zoom-label');
+
+  let enabled  = false;   // kính lúp bật/tắt
+  let pinned   = false;   // ghim vị trí
+  let hintTimer;
+  const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+
+  /* --- BUILD CLONE --- */
+  function buildClone() {
+    inner.innerHTML = '';
+    const clone = page.cloneNode(true);
+    clone.style.cssText = `position:absolute;top:0;left:0;margin:0;
+      transform:scale(${ZOOM});transform-origin:top left;pointer-events:none;`;
+    inner.appendChild(clone);
+    inner.style.width  = page.offsetWidth  * ZOOM + 'px';
+    inner.style.height = page.offsetHeight * ZOOM + 'px';
+  }
+
+  /* --- SHOW HINT --- */
+  function showHint(msg) {
+    hint.textContent = msg;
+    hint.classList.remove('hidden');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.add('hidden'), 3500);
+  }
+
+  /* --- UPDATE LENS POSITION --- */
+  function updateLens(clientX, clientY) {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    let lx = clientX + OFFSET, ly = clientY + OFFSET;
+    if (lx + LW > vw - 8) lx = clientX - LW - OFFSET;
+    if (ly + LH > vh - 8) ly = clientY - LH - OFFSET;
+    lens.style.left = lx + 'px';
+    lens.style.top  = ly + 'px';
+
+    const pr = page.getBoundingClientRect();
+    const px = (clientX - pr.left + window.scrollX) * ZOOM - LW / 2;
+    const py = (clientY - pr.top  + window.scrollY) * ZOOM - LH / 2;
+    inner.style.left = -Math.max(0, px) + 'px';
+    inner.style.top  = -Math.max(0, py) + 'px';
+  }
+
+  /* --- TOGGLE BUTTON --- */
+  btn.addEventListener('click', function() {
+    enabled = !enabled;
+    pinned  = false;
+    if (enabled) {
+      btn.classList.add('active');
+      label.textContent = isTouch ? 'Chạm để phóng to (BẬT)' : 'Kính lúp BẬT';
+      if (!inner.firstChild) buildClone();
+      showHint(isTouch
+        ? '👆 Chạm & giữ để phóng to · Chạm 2 lần để ghim'
+        : '🖱 Di chuột để phóng to · Click để ghim/bỏ ghim');
+    } else {
+      btn.classList.remove('active');
+      label.textContent = 'Bật kính lúp';
+      lens.style.display = 'none';
+      hint.classList.add('hidden');
+    }
+  });
+
+  /* --- MOUSE (desktop) --- */
+  document.addEventListener('mousemove', function(e) {
+    if (!enabled || pinned || isTouch) return;
+    if (!inner.firstChild) buildClone();
+    lens.style.display = 'block';
+    updateLens(e.clientX, e.clientY);
+  });
+
+  document.addEventListener('mouseleave', function() {
+    if (!pinned) lens.style.display = 'none';
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!enabled) return;
+    if (lens.contains(e.target) || btn.contains(e.target)) return;
+    pinned = !pinned;
+    if (pinned) {
+      if (!inner.firstChild) buildClone();
+      lens.style.display = 'block';
+      updateLens(e.clientX, e.clientY);
+      showHint('📌 Đã ghim · Click lần nữa để bỏ ghim');
+    } else {
+      lens.style.display = 'none';
+      showHint('🔍 Di chuột để tiếp tục phóng to');
+    }
+  });
+
+  /* --- TOUCH (mobile) --- */
+  let touchMoving = false;
+
+  document.addEventListener('touchstart', function(e) {
+    if (!enabled || btn.contains(e.target)) return;
+    touchMoving = false;
+    if (!inner.firstChild) buildClone();
+    const t = e.touches[0];
+    lens.style.display = 'block';
+    updateLens(t.clientX, t.clientY);
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function(e) {
+    if (!enabled) return;
+    touchMoving = true;
+    const t = e.touches[0];
+    updateLens(t.clientX, t.clientY);
+  }, { passive: true });
+
+  document.addEventListener('touchend', function(e) {
+    if (!enabled || btn.contains(e.target)) return;
+    if (!touchMoving) {
+      // tap: ghim/bỏ ghim
+      pinned = !pinned;
+      if (!pinned) {
+        lens.style.display = 'none';
+        showHint('Chạm & giữ để xem lại · Chạm để ghim');
+      } else {
+        showHint('📌 Đã ghim · Chạm lần nữa để bỏ ghim');
+      }
+    }
+    touchMoving = false;
+  }, { passive: true });
+
+  /* --- REBUILD ON RESIZE --- */
+  window.addEventListener('resize', function() {
+    inner.innerHTML = '';
+    if (lens.style.display === 'block') buildClone();
+  });
+
+  /* Show initial hint on mobile */
+  if (isTouch) {
+    label.textContent = 'Bật kính lúp';
+  }
+})();
+</script>
+
 </body>
 </html>
